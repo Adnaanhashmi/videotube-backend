@@ -30,6 +30,6 @@ vidoeRouter.route("/c/:videoId").patch(VerifyJWT, upload.single("thumbnail"), up
 vidoeRouter.route("/c/:videoId").delete(VerifyJWT,deleteVideo)
 vidoeRouter.route("/toggle/publish/:videoId").patch(VerifyJWT,togglePublishStatus)
 vidoeRouter.route("/all-videos").get(getAllVideos)
-vidoeRouter.route("/channel-videos/:username").get(getAllChannelVideos)
+vidoeRouter.route("/channel/videos/:username").get(getAllChannelVideos)
 
 export default vidoeRouter
