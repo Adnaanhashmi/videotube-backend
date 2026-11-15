@@ -30,7 +30,7 @@ const subscriptionToggle = asyncWrapper(async(req,res) => {
         return res.status(200).json(
             new Apiresponse(
                 "Channel successfully unsubscribed",
-                isSubscribed,
+                existingSubscription,
                 200
             )
         )

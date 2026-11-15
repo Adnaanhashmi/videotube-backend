@@ -71,7 +71,8 @@ const getUserTweets = asyncWrapper(async(req,res) => {
 
 const updateTweet = asyncWrapper(async(req,res) => {
     const userId = req.user._id
-    const {tweetId,content} = req.params
+    const {tweetId} = req.params
+    const content = req.body
     const filteredContent = cleanString(content)
 
     if (!userId) {

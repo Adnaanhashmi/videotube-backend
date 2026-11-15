@@ -93,7 +93,7 @@ const editComment = asyncWrapper(async(req,res) => {
     )
 })
 
-const deleteCommnet = asyncWrapper(async(req,res) => {
+const deleteComment = asyncWrapper(async(req,res) => {
     const userId = req.user._id
     const {commentId} = req.params
 
@@ -214,6 +214,6 @@ const getVideoComments = asyncWrapper(async(req,res) => {
 export {
     addcomment,
     editComment,
-    deleteCommnet,
+    deleteComment,
     getVideoComments
 }

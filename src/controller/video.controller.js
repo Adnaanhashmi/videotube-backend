@@ -10,8 +10,12 @@ import { extractPublicId } from "cloudinary-build-url";
 import { isObjectIdOrHexString } from "mongoose";
 
 const videoUpload = asyncWrapper(async(req,res) => {
+ const userId = req.user._id
  const {title, description} = req.body
 
+ if (!userId) {
+        throw new Errorstandards(401,"You must logged in to upload video")
+ }
  if (!(title && description)) {
         throw new Errorstandards(400,"Title and description is required");
     }
@@ -44,7 +48,7 @@ const videoUpload = asyncWrapper(async(req,res) => {
     thumbnail: thumbnail.url,
     duration: video.metadata?.duration,
     isPublished: true,
-    owner: req.user._id,
+    owner: userId,
     views: 0
  })
   
