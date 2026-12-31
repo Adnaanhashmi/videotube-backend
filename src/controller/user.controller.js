@@ -24,13 +24,6 @@ try {
 }}
 
 const registerUser = asyncWrapper(async(req,res) => {
-  //get details from user comes from frontend { here using postman }
-  //applying validators for proper data
-  //case handling if user is already exist
-  //getting avator and coverimage from user using multer also appling checks that is on server
-  //uploading on cloudinary and retriving url
-  //create user
-  //check user is created or not if created return respose without password and refreshaToken
   const {fullName,email,password,username} = req.body
 
    if ([fullName, email, password, username].some((field) => field.trim() === "")) {
